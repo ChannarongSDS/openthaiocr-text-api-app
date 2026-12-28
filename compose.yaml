@@ -18,6 +18,9 @@ services:
       OCR_MAX_FILE_MB: ${OCR_MAX_FILE_MB:-50}
       OCR_MAX_PAGES: ${OCR_MAX_PAGES:-100}
       OCR_PDF_DPI: ${OCR_PDF_DPI:-200}
+      # Allow another web page (e.g. an https site) to call this API from the browser.
+      # Regex, default = localhost only. Example: https://my-app\.netlify\.app
+      OCR_CORS_ORIGIN_REGEX: ${OCR_CORS_ORIGIN_REGEX:-https?://(localhost|127\.0\.0\.1|\[::1\])(:\d+)?}
     volumes:
       - ocr-models:/app/models
     healthcheck:
